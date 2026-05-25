@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Serenity Karavan — Huzur, bir seçimdir.</title>
+<meta name="description" content="İthal kalitesinde yerli üretim çekme karavan. Marin malzeme, XPS-CTP yalıtım, 12V off-grid. 333 Smile · 360 Moodz · 380 Unique · 423 Utopia."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="styles.css"/>
+
+<!-- React + Babel for Tweaks panel -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- ───── NAV ───── -->
+<nav id="nav">
+  <a href="#" class="nav-brand">
+    <img src="assets/images/logo.png" alt="Serenity Karavan" class="nav-logo" width="28" height="28">
+    <span class="nav-brand-name">Serenity</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#kalite">Kalite</a></li>
+    <li><a href="#modeller">Modeller</a></li>
+    <li><a href="#hikaye">Hikaye</a></li>
+    <li><a href="#testimonials">Topluluk</a></li>
+    <li><a href="#sss">SSS</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:14px">
+    <a href="#teklif" class="nav-cta">Teklif Al →</a>
+    <button id="navBurger" class="nav-burger" aria-label="Menü"><span></span></button>
+  </div>
+</nav>
+
+<div id="mobNav" class="mob-nav">
+  <button id="mobClose" class="mob-close" aria-label="Kapat">✕</button>
+  <a href="#kalite">Kalite</a>
+  <a href="#modeller">Modeller</a>
+  <a href="#hikaye">Hikaye</a>
+  <a href="#testimonials">Topluluk</a>
+  <a href="#sss">SSS</a>
+  <a href="#teklif">Teklif Al</a>
+</div>
+
+<!-- ───── HERO ───── -->
+<section id="hero">
+  <div class="hero-media">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="assets/video/hero.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-grain"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow rv">Türkiye'nin en kaliteli çekme karavanı</div>
+    <h1 class="hero-h1 rv d1">
+      Huzur bir<br/>
+      his değil,<br/>
+      <em>bir seçimdir.</em>
+    </h1>
+    <div class="hero-foot rv d2">
+      <p class="hero-sub">
+        Herkes karavan alabilir. Ama herkes <em class="serif">Serenity</em> hissini yaşayamaz.
+        İthal kalitesinde malzeme, özgün tasarım, ömür boyu süren bir topluluk.
+      </p>
+      <div class="hero-btns">
+        <a href="#modeller" class="btn-primary">Modelleri Keşfet</a>
+        <a href="#teklif" class="btn-ghost">Teklif Al</a>
+      </div>
+    </div>
+
+    <div class="hero-meta rv d3">
+      <div class="hero-meta-cell">
+        <div class="hm-num"><span id="c1">200+</span></div>
+        <div class="hm-label">Teslim edilen karavan</div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="hm-num">−20 <em>/</em> +50<em>°</em></div>
+        <div class="hm-label">Yalıtım aralığı</div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="hm-num"><span id="c2">10</span> <em>gün</em></div>
+        <div class="hm-label">Off-grid ömür</div>
+      </div>
+      <div class="hero-meta-cell">
+        <div class="hm-num"><span id="c3">100</span><em>%</em></div>
+        <div class="hm-label">Marin standart donanım</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <span>Aşağı kaydır</span>
+    <div class="scroll-cue-bar"></div>
+  </div>
+</section>
+
+<!-- ───── PULL QUOTE 1 ───── -->
+<aside class="pq pq-1">
+  <div class="pq-bg"><div class="pq-bg-inner"></div></div>
+  <div class="pq-veil"></div>
+  <div class="pq-grain"></div>
+  <div class="pq-content rv">
+    <p class="pq-text">
+      Ucuz malzeme almak parayı israf etmektir.<br/>
+      Kaliteli malzeme almak parayı <em class="serif">yatırıma</em> dönüştürmektir.
+    </p>
+    <p class="pq-attr">Akın Çam · Kurucu</p>
+  </div>
+</aside>
+
+<!-- ───── KALİTE ───── -->
+<section id="kalite">
+  <div class="k-intro">
+    <div class="k-intro-left">
+      <div class="eyebrow rv"><span class="dot"></span>Serenity kalitesi</div>
+      <h2 class="h-section rv d1">
+        Detay değil,<br/>
+        <em>gereksinim.</em>
+      </h2>
+    </div>
+    <div class="k-intro-right">
+      <p class="lead rv d2">
+        Karavanın ömrü, kullanılan malzemeyle başlar. Serenity'de her parça —
+        XPS panelinden marin kabloya, ayous gövdeden 12V tesisata kadar —
+        yıllarca aynı performansta kalsın diye seçilir.
+      </p>
+    </div>
+  </div>
+
+  <!-- 01 XPS-CTP -->
+  <article class="k-scene" data-scene="0">
+    <div class="k-stage">
+      <div class="k-bg kbg-0"></div>
+      <div class="k-eyebrow">XPS-CTP yalıtım</div>
+      <h3 class="k-headline">
+        −20 ile +50°C.<br/>
+        <em>Her mevsim, her yerde.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Tüm Serenity karavanlarda XPS-CTP kompozit paneller kullanılır.
+          Bu paneller piyasadan alınan ucuz sünger değil — kendi üretimimiz,
+          neme ve mekanik yüklere karşı test edilmiş özel kaplama.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">−20°C kış</span>
+          <span class="k-pill">+50°C yaz</span>
+          <span class="k-pill">Kendi üretimi</span>
+          <span class="k-pill">4 mevsim</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 02 Marin Elektrik -->
+  <article class="k-scene" data-scene="1">
+    <div class="k-stage">
+      <div class="k-bg kbg-1"></div>
+      <div class="k-eyebrow">Marin elektrik &amp; tesisat</div>
+      <h3 class="k-headline">
+        Elektrik ve su,<br/>
+        <em>tekne kalitesinde.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Tüm kablo, konnektör ve su tesisatı marin standardındadır. Sürekli nem ve su temasına göre tasarlandı.
+          Standart bir karavan üç yılda paslanmaya başlarken Serenity onlarca yıl sorunsuz çalışır.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">Marin kablo</span>
+          <span class="k-pill">Yanmaz tesisat</span>
+          <span class="k-pill">Paslanmaz bağlantı</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 03 Güneş 12V -->
+  <article class="k-scene" data-scene="2">
+    <div class="k-stage">
+      <div class="k-bg kbg-2"></div>
+      <div class="k-eyebrow">12V güneş sistemi</div>
+      <h3 class="k-headline">
+        Günlerce şebeke yok.<br/>
+        <em>Sorun da yok.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Tüm elektrikli sistemler 12 volt DC çalışır. Güneş panelinden gelen enerji doğrudan kullanılır,
+          inverter kaybı yoktur. 205W+ panel ve 200A jel akü ile günlerce bağımsız yaşam.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">205W mono kristal</span>
+          <span class="k-pill">200A jel akü</span>
+          <span class="k-pill">MPPT şarj</span>
+          <span class="k-pill">Transfer switch</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 04 Marin Kontra -->
+  <article class="k-scene" data-scene="3">
+    <div class="k-stage">
+      <div class="k-bg kbg-3"></div>
+      <div class="k-eyebrow">Marin kontra mobilya</div>
+      <h3 class="k-headline">
+        Mobilyalar asla<br/>
+        <em>kabarmaz, çürümez.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Marin kontra, neme karşı kimyasal olarak dirençli özel bir kontra türüdür.
+          Teknelerde ve yatlarda kullanılır. Serenity'de tüm mobilya gövdeleri bu malzemeden üretilir.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">Marin kontra</span>
+          <span class="k-pill">Soft close menteşe</span>
+          <span class="k-pill">Yat tipi donanım</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 05 Ayous -->
+  <article class="k-scene" data-scene="4">
+    <div class="k-stage">
+      <div class="k-bg kbg-4"></div>
+      <div class="k-eyebrow">Ayous tropikal gövde</div>
+      <h3 class="k-headline">
+        Büyük boyut,<br/>
+        <em>şaşırtıcı hafiflik.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Ana gövde, hafif ve son derece dayanıklı Ayous tropikal ağacından yapılır.
+          Boyutlarına rağmen piyasadaki birçok küçük rakibinden daha az ağırlık taşır —
+          daha az yakıt, daha güvenli frenleme.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">Ayous tropikal</span>
+          <span class="k-pill">Galvaniz çelik şasi</span>
+          <span class="k-pill">Alko &amp; Knott</span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 06 Özgün -->
+  <article class="k-scene" data-scene="5">
+    <div class="k-stage">
+      <div class="k-bg kbg-5"></div>
+      <div class="k-eyebrow">Özgün iç &amp; dış tasarım</div>
+      <h3 class="k-headline">
+        Karavan değil.<br/>
+        <em>Yaşam tarzı.</em>
+      </h3>
+      <div class="k-caption">
+        <p class="k-cap-text">
+          Piyasadaki çoğu üretici aynı şablonu paylaşır. Serenity her modelde özgün
+          bir iç ve dış mimari sunar: yüksek tavan, çift yönlü fan hekleri, kasetli tuvalet,
+          geniş mutfak — her detay düşünülmüş.
+        </p>
+        <div class="k-pills">
+          <span class="k-pill">Yüksek tavan</span>
+          <span class="k-pill">Çift yönlü heki</span>
+          <span class="k-pill">Kasetli tuvalet</span>
+          <span class="k-pill">Geniş mutfak</span>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ───── PULL QUOTE 2 ───── -->
+<aside class="pq pq-2">
+  <div class="pq-bg"><div class="pq-bg-inner"></div></div>
+  <div class="pq-veil"></div>
+  <div class="pq-grain"></div>
+  <div class="pq-content rv">
+    <p class="pq-text">
+      Piyasada ucuz karavan çok.<br/>
+      Ama beş yıl sonra <em class="serif">"keşke Serenity alsaydım"</em><br/>
+      demek istemiyorsanız, doğru yerdesiniz.
+    </p>
+    <p class="pq-attr">Serenity Topluluğu</p>
+  </div>
+</aside>
+
+<!-- ───── MODELLER ───── -->
+<section id="modeller">
+  <div class="m-intro">
+    <div class="eyebrow rv" style="color:var(--teal)"><span class="dot"></span>Serenity ailesi</div>
+    <h2 class="h-section rv d1">
+      Hangisi <em>senin</em><br/>
+      Serenity'n?
+    </h2>
+    <p class="lead rv d2">
+      Dört model. Aynı premium baz donanım. Fark, boyut · kapasite · ek özelliklerdir.
+    </p>
+  </div>
+
+  <!-- 333 SMILE -->
+  <article class="m-scene" data-model="smile">
+    <div class="m-stage">
+      <div class="m-bg mbg-smile"></div>
+      <div class="m-grid">
+        <div class="m-left">
+          <div class="m-modelnum">333</div>
+          <div class="m-modelname">Smile</div>
+          <div class="m-tag">Kompakt<span class="dot"></span>Çevik<span class="dot"></span>Özgür</div>
+        </div>
+        <div class="m-right">
+          <div class="m-eyebrow">Model 01 / 04</div>
+          <p class="m-pitch">
+            En kompakt ve çevik modelimiz. İkili kaçamaklar ve <em>hafta sonu</em> kampçılığı için
+            Serenity kalitesiyle ilk adım.
+          </p>
+          <div class="m-specs">
+            <div class="m-spec">
+              <div class="m-spec-label">İç uzunluk</div>
+              <div class="m-spec-val">3.33<em>m</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Kapasite</div>
+              <div class="m-spec-val">Çift kişilik</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Güneş</div>
+              <div class="m-spec-val">205W <em>/</em> 100Ah</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Buzdolabı</div>
+              <div class="m-spec-val">12V <em>/</em> 90L</div>
+            </div>
+          </div>
+          <ul class="m-feats">
+            <li>İthal karavan kapısı 50×120</li>
+            <li>Çift yönlü fanlı heki</li>
+            <li>Dizel ortam ısıtıcı</li>
+            <li>Yat tipi ocak-evye</li>
+            <li>Kasetli tuvalet</li>
+            <li>1000W sinüs invertör</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 360 MOODZ -->
+  <article class="m-scene" data-model="moodz">
+    <div class="m-stage">
+      <div class="m-bg mbg-moodz"></div>
+      <div class="m-grid">
+        <div class="m-left">
+          <div class="m-modelnum">360</div>
+          <div class="m-modelname">Moodz</div>
+          <div class="m-tag">Dengeli<span class="dot"></span>Konforlu<span class="dot"></span>Esnek</div>
+        </div>
+        <div class="m-right">
+          <div class="m-eyebrow">Model 02 / 04</div>
+          <p class="m-pitch">
+            Daha fazla yaşam alanı, aynı Serenity kalitesi. Uzun karavana geçiş için
+            <em>mükemmel orta nokta.</em>
+          </p>
+          <div class="m-specs">
+            <div class="m-spec">
+              <div class="m-spec-label">İç uzunluk</div>
+              <div class="m-spec-val">3.60<em>m</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Kapasite</div>
+              <div class="m-spec-val">Çift + aile</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Güneş</div>
+              <div class="m-spec-val">205W <em>/</em> 100Ah</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Buzdolabı</div>
+              <div class="m-spec-val">12V <em>/</em> 90L</div>
+            </div>
+          </div>
+          <ul class="m-feats">
+            <li>Genişletilmiş yaşam alanı</li>
+            <li>İki uyku konfigürasyonu</li>
+            <li>Daha geniş mutfak</li>
+            <li>ABL dış su dolum</li>
+            <li>Genişletilmiş banyo</li>
+            <li>Transfer switch dahil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 380 UNIQUE -->
+  <article class="m-scene" data-model="unique">
+    <div class="m-stage">
+      <div class="m-bg mbg-unique"></div>
+      <div class="m-grid">
+        <div class="m-left">
+          <div class="m-modelnum">380</div>
+          <div class="m-modelname">Unique</div>
+          <div class="m-tag">Tam donanım<span class="dot"></span>Aile<span class="dot"></span>Tercih #1</div>
+        </div>
+        <div class="m-right">
+          <div class="m-eyebrow">Model 03 / 04 · en çok tercih edilen</div>
+          <p class="m-pitch">
+            En kapsamlı donanım. Hem güneş hem su sistemi hem konfor —
+            <em>ailenizle uzun yolculuklar</em> için eksiksiz.
+          </p>
+          <div class="m-specs">
+            <div class="m-spec">
+              <div class="m-spec-label">İç uzunluk</div>
+              <div class="m-spec-val">3.80<em>m</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Güneş</div>
+              <div class="m-spec-val">2×205W</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Akü</div>
+              <div class="m-spec-val">200<em>Ah</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Buzdolabı</div>
+              <div class="m-spec-val">12V <em>/</em> 95L</div>
+            </div>
+          </div>
+          <ul class="m-feats">
+            <li>Hegel 1000W tam sinüs invertör</li>
+            <li>Whale sıcak-soğuk su</li>
+            <li>70L Fiamma temiz su</li>
+            <li>Sıcak-soğuk dış duş</li>
+            <li>Hartal kapı + sineklik</li>
+            <li>32×32 led tavan + klima</li>
+            <li>Kaizer yat tipi buzdolabı</li>
+            <li>12V USB okuma lambaları</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- 423 UTOPIA -->
+  <article class="m-scene" data-model="utopia">
+    <div class="m-stage">
+      <div class="m-bg mbg-utopia"></div>
+      <div class="m-grid">
+        <div class="m-left">
+          <div class="m-modelnum">423</div>
+          <div class="m-modelname">Utopia</div>
+          <div class="m-tag">Premium<span class="dot"></span>Geniş<span class="dot"></span>Zirvede</div>
+        </div>
+        <div class="m-right">
+          <div class="m-eyebrow">Model 04 / 04 · Serenity'nin zirvesi</div>
+          <p class="m-pitch">
+            Uzun süreli seyahat ve en üst konfor. Karavan değil —
+            <em>hareket eden ev.</em>
+          </p>
+          <div class="m-specs">
+            <div class="m-spec">
+              <div class="m-spec-label">İç uzunluk</div>
+              <div class="m-spec-val">4.23<em>m</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Güneş</div>
+              <div class="m-spec-val">2×205W</div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Akü</div>
+              <div class="m-spec-val">200<em>Ah</em></div>
+            </div>
+            <div class="m-spec">
+              <div class="m-spec-label">Tasarım</div>
+              <div class="m-spec-val">Premium</div>
+            </div>
+          </div>
+          <ul class="m-feats">
+            <li>Genişletilmiş Ayous gövde</li>
+            <li>Ayrı uyku + oturma bölmesi</li>
+            <li>Premium geniş mutfak</li>
+            <li>Sabit duşakabin seçeneği</li>
+            <li>Tekne görünümlü boya opsiyonu</li>
+            <li>Tüm Unique donanımı dahil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- LUXURY EASTER EGG -->
+  <article class="m-scene" data-model="luxury">
+    <div class="m-stage">
+      <div class="m-bg mbg-luxury"></div>
+      <div class="luxury-overlay">
+        <div class="luxury-card">
+          <div class="luxury-card-eyebrow">— Gizli model —</div>
+          <h3 class="luxury-card-title">420 Luxury</h3>
+          <p class="luxury-card-body">
+            Bir dönem Serenity'nin en prestijli modeli. Artık seri üretimde değil.<br/><br/>
+            Gerçekten özel bir şey arıyorsanız Akın'a danışabilirsiniz.
+            Belki özel üretim yapılır. Belki yapılmaz. O karar verir. 😉
+          </p>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ───── PULL QUOTE 3 ───── -->
+<aside class="pq pq-3">
+  <div class="pq-bg"><div class="pq-bg-inner"></div></div>
+  <div class="pq-veil"></div>
+  <div class="pq-grain"></div>
+  <div class="pq-content rv">
+    <p class="pq-text">
+      Karavancı olmak kolay.<br/>
+      <em class="serif">Serenity'ci</em> olmak ayrı bir şey.
+    </p>
+    <p class="pq-attr">Serenity Ailesi</p>
+  </div>
+</aside>
+
+<!-- ───── HİKAYE ───── -->
+<section id="hikaye">
+  <div class="hk-wrap">
+    <div class="hk-photo rv">
+      <div class="hk-photo-tag">
+        <span>Kurucu</span>
+        <em>Akın Çam</em>
+      </div>
+    </div>
+    <div class="hk-text">
+      <div class="eyebrow rv"><span class="dot"></span>Akın'ın hikayesi</div>
+      <h2 class="h-section rv d1">
+        Kendine göre<br/>
+        bir <em>karavan</em><br/>
+        arayışı.
+      </h2>
+      <div class="hk-rule rv d2"></div>
+      <p class="rv d2">
+        Her şey çok basit bir soruyla başladı: <em class="serif">Kaliteli bir karavan var mı piyasada?</em>
+        Akın Çam yıllarca aradı. Bulamadı. Ya pahalı ithal, ya ucuz yerli — ortada istediği şey yoktu.
+      </p>
+      <blockquote class="hk-pull rv d3">
+        Bir prototip yapmaya karar verdim. Yedi karavan üretiminin
+        harcadığı hatalar yaptım. Ama artık elimde olmasını istediğim şeyi biliyorum.
+      </blockquote>
+      <p class="rv d3">
+        Bu inatla ortaya çıktı Serenity. Akın bugün de aynı tutkuyla, her karavanın üzerinde
+        bizzat çalışır. Kalite kontrolü kendisi yapar.
+      </p>
+      <blockquote class="hk-pull rv d4">
+        Herkese karavan satmıyorum. Çünkü sattığım her karavanın arkasında duruyorum —
+        bu sorumluluk, satış değil, dostluktur.
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ───── TESTIMONIALS ───── -->
+<section id="testimonials">
+  <div class="tt-head">
+    <div class="eyebrow rv" style="color:var(--teal)"><span class="dot"></span>Serenity topluluğu</div>
+    <h2 class="h-section rv d1">
+      Müşteri değil,<br/>
+      <em>dost.</em>
+    </h2>
+  </div>
+  <div class="tt-track">
+    <article class="tt-card">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">333 Smile ile ilk kampımda şunu anladım: bu sadece bir karavan değil. Akın'ın tuttuğu her söz, her detayda karşılık buluyor. Beş yıl geçti, tek bir sorun yaşamadım.</p>
+      <div class="tt-foot">
+        <div class="tt-av">M</div>
+        <div><div class="tt-name">Murat Tekin</div><div class="tt-model">333 Smile · 2020</div></div>
+      </div>
+    </article>
+    <article class="tt-card">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">380 Unique ile kışın Kapadokya'ya gittik. Dışarıda −12, içerde rahatça çay içiyorduk. Eski karavanla bunu hayal bile edemezdik.</p>
+      <div class="tt-foot">
+        <div class="tt-av">A</div>
+        <div><div class="tt-name">Ayşe &amp; Tolga Yılmaz</div><div class="tt-model">380 Unique · 2022</div></div>
+      </div>
+    </article>
+    <article class="tt-card">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">Üç farklı karavan aldım hayatımda. Serenity sonuncu — çünkü bir daha değiştirme ihtiyacı hissetmeyeceğim. Akın'ın "herkese satmıyorum" dediğini ilk duyduğumda kızdım. Şimdi anlıyorum.</p>
+      <div class="tt-foot">
+        <div class="tt-av">S</div>
+        <div><div class="tt-name">Savaş Kılıç</div><div class="tt-model">423 Utopia · 2023</div></div>
+      </div>
+    </article>
+    <article class="tt-card">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">12 gün şarj edilmeden, şebeke olmadan çalıştığını görünce soru işareti silindi. Serenity vaadini tutuyor.</p>
+      <div class="tt-foot">
+        <div class="tt-av">E</div>
+        <div><div class="tt-name">Emre Bulut</div><div class="tt-model">360 Moodz · 2023</div></div>
+      </div>
+    </article>
+    <article class="tt-card">
+      <div class="tt-stars">★★★★★</div>
+      <p class="tt-body">Mobilyalar ilk gün gibi. Nem, yağmur, sıcak — hiçbiri iz bırakmamış. Başka markalar iki yılda şişmeye başlamıştı. Marin kontra farkı buymuş.</p>
+      <div class="tt-foot">
+        <div class="tt-av">H</div>
+        <div><div class="tt-name">Hande Güler</div><div class="tt-model">333 Smile · 2021</div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───── INSTAGRAM ───── -->
+<section id="instagram">
+  <div class="ig-inner">
+    <div class="ig-head">
+      <div>
+        <div class="ig-handle"><em>@serenitykaravan</em></div>
+        <h2 class="h-section rv">
+          Yolda ne var,<br/>
+          <em>görmek ister misin?</em>
+        </h2>
+      </div>
+      <p class="lead rv d2">
+        Akın her şeyi paylaşır — üretim süreci, kampçılık anları, malzeme testleri,
+        ve zaman zaman kendine özgü karavanize sorular.
+      </p>
+    </div>
+    <script src="https://elfsightcdn.com/platform.js" async></script>
+    <div class="elfsight-app-0b0718f8-d99c-4f5a-afbf-b8d71cb89aa8"></div>
+  </div>
+</section>
+
+<!-- ───── SSS ───── -->
+<section id="sss">
+  <div class="sss-inner">
+    <div class="sss-left">
+      <div class="eyebrow rv"><span class="dot"></span>Sıkça sorulanlar</div>
+      <h2 class="h-section rv d1">
+        Aklındaki<br/>
+        <em>her soruya</em><br/>
+        cevap.
+      </h2>
+      <p class="lead rv d2">
+        Akın'a en çok sorulan sorular. Cevabını bulamadıysan WhatsApp'tan yaz —
+        toplu mesaj veya bot cevabı almazsın.
+      </p>
+      <a class="sss-link rv d3" href="https://wa.me/905322129316" target="_blank" rel="noopener">
+        WhatsApp'tan sor →
+      </a>
+    </div>
+    <div class="sss-right acc">
+      <div class="acc-item rv">
+        <button class="acc-q">Serenity neden diğer yerli karavanlardan farklı?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Kendi özel XPS-CTP panellerini kullanır, tüm tesisatı marin (deniz) standartlarında kurar ve her modelde özgün tasarım uygular. Karbon kopya üretim ve ucuz malzeme yoktur. Sizi bir müşteri değil, topluluğun parçası olarak görürüz.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">Karavanlar 4 mevsim kullanıma uygun mu?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Evet. Tüm modellerde −20°C ile +50°C arasında performans sağlayan kendi üretimimiz XPS-CTP panel sistemi kullanılır. Dizel ortam ısıtıcı ve çok katmanlı yalıtım ile kış kampçılığı da tam konforludur.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">12V sistem ne demek, neden önemli?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Tüm elektrikli cihazlar 12 volt DC ile çalışır. Güneş panellerinden gelen enerji doğrudan kullanılır; inverter dönüştürme kaybı olmaz. 205W+ güneş paneli ve jel akü ile şebeke olmadan günlerce bağımsız yaşanabilir.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">Marin malzeme ne anlama geliyor?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Tekne ve deniz araçlarında kullanılan malzemeler sürekli nem ve su temasına göre tasarlanır. Serenity'de tüm elektrik ekipmanları, su tesisatı ve mobilya gövdeleri marin standarttadır. Hiçbir zaman kabarmaz, paslanmaz.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">Herkese karavan satıyor musunuz?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Açıkçası hayır. Akın, bir topluluk inşa ettiğini düşünür. Her müşterinin ihtiyacını önce anlamak, ardından doğru eşleşmeyi kurmak ister. İyi bir uyum varsa ilerlenir. Bu hem sizin hem de bizim için daha iyi bir deneyim.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">Teslim süresi ne kadar?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Mevcut stok ve sipariş durumuna göre 2 ila 8 hafta arasında değişir. Her karavan bireysel olarak üretildiğinden teslim tarihi talep formunda netleştirilir.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">Ayous ağacı gövde neden avantajlı?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">Ayous hem hafif hem son derece dayanıklı, neme dirençli tropikal bir ağaçtır. Boyutlarına rağmen Serenity karavanlar piyasadaki pek çok küçük rakibinden daha az ağırlık taşır. Daha hafif = daha az yakıt, daha güvenli frenleme.</div></div>
+      </div>
+      <div class="acc-item rv">
+        <button class="acc-q">İthal karavan yerine Serenity neden tercih edilmeli?<span class="acc-icon"></span></button>
+        <div class="acc-a"><div class="acc-a-inner">İthal karavanlar genelde standart, konfigürasyon esnekliği az modellerdir. Serenity aynı kalite düzeyinde malzeme kullanırken yerli üretimin avantajıyla konfigürasyon özgürlüğü, satış sonrası yakınlık ve Türkiye şartlarına uyarlanmış tasarım sunar.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── TEKLİF ───── -->
+<section id="teklif">
+  <div class="tk-inner">
+    <div class="tk-pitch">
+      <div class="eyebrow rv"><span class="dot"></span>Teklif al</div>
+      <h2 class="h-section rv d1">
+        Serenity'ci<br/>
+        misin? <em>Öğrenelim.</em>
+      </h2>
+      <p class="body rv d2">
+        Formu doldurun. Akın en kısa sürede size dönecek — sadece fiyat listesi
+        göndermek için değil, gerçekten tanımak için.
+      </p>
+      <p class="body rv d2">
+        Doğru bir eşleşme varsa, harika bir karavan ve bir topluluk sizi bekliyor.
+      </p>
+      <div class="tk-promise rv d3">
+        <div class="tk-promise-mark">✓</div>
+        <p><strong>Kişisel cevap.</strong> Her teklif talebi kişisel olarak değerlendirilir. Toplu mesaj veya bot cevabı almayacaksınız.</p>
+      </div>
+      <div class="tk-promise rv d3">
+        <div class="tk-promise-mark">→</div>
+        <p><strong>Bursa'dayız.</strong> Yerinde görmek isterseniz fabrikayı ziyaret edebilirsiniz.</p>
+      </div>
+    </div>
+    <form class="tk-form rv d2" id="teklifForm">
+      <h3>Teklif talebi</h3>
+      <p class="tk-form-sub">Form gönderildiğinde WhatsApp açılır, mesaj hazır gelir.</p>
+      <div class="fg-row">
+        <div class="fg"><label>Ad soyad</label><input type="text" name="ad" placeholder="Adınız" required/></div>
+        <div class="fg"><label>Telefon</label><input type="tel" name="tel" placeholder="+90 5XX..." required/></div>
+      </div>
+      <div class="fg"><label>E-posta (opsiyonel)</label><input type="email" name="email" placeholder="ornek@email.com"/></div>
+      <div class="fg">
+        <label>İlgilendiğiniz model</label>
+        <select name="model" required>
+          <option value="">Model seçin...</option>
+          <option>333 Smile</option>
+          <option>360 Moodz</option>
+          <option>380 Unique</option>
+          <option>423 Utopia</option>
+          <option>Henüz karar vermedim</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Teslim zamanlaması</label>
+        <select name="tarih">
+          <option>Hemen teslim</option>
+          <option>2–4 hafta</option>
+          <option>4–6 hafta</option>
+          <option>6–8 hafta</option>
+          <option>Esnek</option>
+        </select>
+      </div>
+      <div class="fg"><label>Mesajınız</label><textarea name="mesaj" placeholder="Kullanım amacınız, sorularınız..."></textarea></div>
+      <button type="submit" class="tk-submit">WhatsApp'tan teklif al →</button>
+      <p class="tk-note">Mesajınız hazır şekilde WhatsApp'a aktarılır.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ───── FOOTER ───── -->
+<footer id="footer">
+  <div style="max-width:var(--max);margin:0 auto">
+    <p class="f-grand">
+      Huzur, bir <em>seçimdir.</em>
+    </p>
+    <p class="f-tag">Türkiye'nin en kaliteli yerli çekme karavan üreticisi · Bursa</p>
+  </div>
+  <div class="f-divider"></div>
+  <div class="f-cols">
+    <div>
+      <div class="f-brand-name">
+        <img src="assets/images/logo.png" alt="Serenity Karavan" class="footer-logo" width="32" height="32">
+        Serenity Karavan
+      </div>
+      <p>İthal kalitesinde yerli üretim. Marin malzeme, özel yalıtım, off-grid özgürlük.</p>
+      <div class="f-social">
+        <a href="https://www.instagram.com/serenitykaravan/" target="_blank" rel="noopener" class="f-soc" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/serenitykaravan" target="_blank" rel="noopener" class="f-soc" aria-label="Facebook">FB</a>
+        <a href="https://www.youtube.com/@SerenityKaravan" target="_blank" rel="noopener" class="f-soc" aria-label="YouTube">YT</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h5>Modeller</h5>
+      <ul class="f-links">
+        <li><a href="#modeller">333 Smile</a></li>
+        <li><a href="#modeller">360 Moodz</a></li>
+        <li><a href="#modeller">380 Unique</a></li>
+        <li><a href="#modeller">423 Utopia</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>Keşfet</h5>
+      <ul class="f-links">
+        <li><a href="#kalite">Serenity kalitesi</a></li>
+        <li><a href="#hikaye">Akın'ın hikayesi</a></li>
+        <li><a href="#testimonials">Topluluk</a></li>
+        <li><a href="#sss">SSS</a></li>
+        <li><a href="#teklif">Teklif al</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h5>İletişim</h5>
+      <div class="f-contact-line">+90 532 212 93 16</div>
+      <div class="f-contact-line"><a href="https://wa.me/905322129316">WhatsApp</a></div>
+      <div class="f-contact-line"><a href="https://maps.app.goo.gl/5DuyXmYCDMAiUZgg8" target="_blank" rel="noopener">Bademli Mah., Bursa</a></div>
+      <div class="f-contact-line">Pzt–Cts · 09:00–18:00</div>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <span>© 2026 Serenity Karavan. Tüm hakları saklıdır.</span>
+    <span>Yapım: <em class="serif" style="font-size:1rem">Bursa, Türkiye</em></span>
+  </div>
+</footer>
+
+<!-- WA float -->
+<a href="https://wa.me/905322129316" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.553 4.105 1.523 5.83L.057 23.428a.5.5 0 0 0 .612.612l5.598-1.466A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.65-.52-5.16-1.424l-.37-.22-3.827 1.003 1.022-3.724-.242-.384A9.957 9.957 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- Scene progress dots -->
+<div id="sceneDots" class="scene-dots" aria-hidden="true">
+  <span class="scene-dot" data-scene-idx="0"></span>
+  <span class="scene-dot" data-scene-idx="1"></span>
+  <span class="scene-dot" data-scene-idx="2"></span>
+  <span class="scene-dot" data-scene-idx="3"></span>
+  <span class="scene-dot" data-scene-idx="4"></span>
+  <span class="scene-dot" data-scene-idx="5"></span>
+  <span class="scene-dot" data-scene-idx="6"></span>
+  <span class="scene-dot" data-scene-idx="7"></span>
+  <span class="scene-dot" data-scene-idx="8"></span>
+  <span class="scene-dot" data-scene-idx="9"></span>
+  <span class="scene-dot" data-scene-idx="10"></span>
+</div>
+
+<!-- ── tweaks defaults ── -->
+<script>
+window.__SERENITY_TWEAKS__ = /*EDITMODE-BEGIN*/{
+  "accent": "#2BB5C8",
+  "accentDeep": "#1A8C9C",
+  "typography": "modern",
+  "parallax": 1,
+  "heroDark": true
+}/*EDITMODE-END*/;
+</script>
+
+<script src="app.js"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="tweaks.jsx"></script>
+</body>
+</html>
